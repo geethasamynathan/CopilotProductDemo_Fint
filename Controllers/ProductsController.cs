@@ -29,4 +29,13 @@ public class ProductsController : ControllerBase
 
         return Ok(product);
     }
+
+    [HttpPost]
+    public IActionResult Create(Product product)
+    {
+        product.Id = Products.Max(p => p.Id) + 1;
+        Products.Add(product);
+
+        return CreatedAtAction(nameof(GetById), new { id = product.Id }, product);
+    }
 }
